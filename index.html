@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I am so, so sorry ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            script: ['Dancing Script', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff5f6 0%, #fffaf5 45%, #f8f6ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #4a3539;
+    }
+    .floating-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(.8) rotate(0); opacity: 0; }
+      15%,85% { opacity: .5; }
+      100% { transform: translateY(-10vh) scale(1.15) rotate(25deg); opacity: 0; }
+    }
+    .floating-item { position: absolute; bottom: -40px; animation: floatUp linear infinite; user-select: none; }
+    @keyframes softPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .animate-soft-pulse { animation: softPulse 2.6s ease-in-out infinite; }
+    .flip-card { perspective: 1000px; cursor: pointer; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform .65s cubic-bezier(.34,1.56,.64,1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front,.flip-card-back { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1.25rem; }
+    .flip-card-back { transform: rotateY(180deg); }
+    .coupon-card { transition: all .25s ease; }
+    .coupon-card.claimed { border-color: #f43f6b; background: linear-gradient(135deg,#fff5f6,#ffe4e8); transform: scale(.98); }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; width: 100%; height: 100%; }
+    .glass-card {
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(253,164,184,.35);
+      box-shadow: 0 20px 45px -15px rgba(244,63,107,.12), 0 4px 16px -4px rgba(139,92,246,.06);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-200 selection:text-rose-900">
+  <div id="floatingBg" class="floating-bg" aria-hidden="true"></div>
+  <canvas id="confettiCanvas"></canvas>
+  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-12 sm:space-y-16">
+    <section class="glass-card rounded-3xl p-7 sm:p-11 text-center relative overflow-hidden">
+      <span class="absolute top-5 left-6 text-purple-300 text-xl">✦</span>
+      <span class="absolute top-7 right-7 text-pink-300 text-lg">✧</span>
+      <span class="absolute bottom-6 left-8 text-pink-200 text-sm">♡</span>
+      <span class="absolute bottom-6 right-8 text-purple-200 text-base">✦</span>
+      <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-pink-100 to-purple-100 shadow-inner mb-6 animate-soft-pulse">
+        <span class="text-4xl sm:text-5xl" role="img" aria-label="Pleading heart">🥺</span>
+      </div>
+      <p class="text-xs sm:text-sm font-medium tracking-widest uppercase text-rose-400 mb-3">A Little Note From My Heart</p>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-rose-950 tracking-tight leading-tight mb-5">
+        I am <span class="font-script text-4xl sm:text-6xl text-rose-500 font-bold">so, so sorry</span> ❤️
+      </h1>
+      <p class="text-base sm:text-lg text-rose-900/80 leading-relaxed max-w-lg mx-auto mb-6">
+        I messed up, and I hate that I made you feel hurt or upset. You never deserve that—not for a single second. You are the best part of my days, and I truly promise to listen better, care more gently, and do better for you.
+      </p>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-50 border border-pink-200/70 text-xs sm:text-sm text-rose-600 font-medium">
+        <span>Scroll down, I made this just for you</span>
+        <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-rose-950">Tap to open a few honest notes</h2>
+        <p class="text-sm sm:text-base text-rose-800/70">Why I'm sorry &amp; why you mean the world to me ✨</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="I own my mistake">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center"><span class="text-3xl mb-2">💌</span><h3 class="font-serif text-lg font-medium text-rose-900">I own my mistake</h3><p class="text-xs text-rose-400 mt-2 font-medium">Tap to reveal</p></div>
+            <div class="flip-card-back bg-gradient-to-br from-pink-100 to-rose-50 border border-pink-200 shadow-lg flex flex-col items-center justify-center p-6 text-center"><p class="text-sm sm:text-base text-rose-900 leading-relaxed">"No excuses at all. I should have been more thoughtful with your feelings. I'm truly sorry for letting you down."</p></div>
+          </div>
+        </div>
+        <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="Your smile matters">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center"><span class="text-3xl mb-2">🌸</span><h3 class="font-serif text-lg font-medium text-rose-900">Your smile matters</h3><p class="text-xs text-rose-400 mt-2 font-medium">Tap to reveal</p></div>
+            <div class="flip-card-back bg-gradient-to-br from-purple-100 to-pink-50 border border-purple-200 shadow-lg flex flex-col items-center justify-center p-6 text-center"><p class="text-sm sm:text-base text-rose-900 leading-relaxed">"Seeing you happy is my favorite thing in the entire world. The last thing I ever want is to be the reason you're sad."</p></div>
+          </div>
+        </div>
+        <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="You mean everything">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center"><span class="text-3xl mb-2">🤍</span><h3 class="font-serif text-lg font-medium text-rose-900">You mean everything</h3><p class="text-xs text-rose-400 mt-2 font-medium">Tap to reveal</p></div>
+            <div class="flip-card-back bg-gradient-to-br from-purple-50 to-rose-50 border border-pink-200 shadow-lg flex flex-col items-center justify-center p-6 text-center"><p class="text-sm sm:text-base text-rose-900 leading-relaxed">"Thank you for being so patient, kind, and wonderful to me. I never want to take a single moment with you for granted."</p></div>
+          </div>
+        </div>
+        <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="My promise to you">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center"><span class="text-3xl mb-2">✨</span><h3 class="font-serif text-lg font-medium text-rose-900">My promise to you</h3><p class="text-xs text-rose-400 mt-2 font-medium">Tap to reveal</p></div>
+            <div class="flip-card-back bg-gradient-to-br from-pink-50 to-purple-100 border border-purple-200 shadow-lg flex flex-col items-center justify-center p-6 text-center"><p class="text-sm sm:text-base text-rose-900 leading-relaxed">"I'm going to show up for you with more patience, better communication, and all the love you deserve—every single day."</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-card rounded-3xl p-6 sm:p-9 space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-rose-950">How I'll make it up to you</h2>
+        <p class="text-sm sm:text-base text-rose-800/70">Tap any coupon below to claim it (you can claim them all!)</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" onclick="toggleCoupon(this)" class="coupon-card text-left p-5 rounded-2xl border-2 border-dashed border-pink-200 bg-white/80 hover:border-pink-400 focus:outline-none">
+          <div class="flex items-center gap-3"><span class="text-2xl">🍝</span><div><h3 class="font-semibold text-rose-950 text-sm sm:text-base">Dinner Date on Me</h3><p class="text-xs text-rose-800/70 mt-0.5">Any restaurant or takeout you crave.</p></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider font-semibold text-rose-400">Valid: Anytime</span><span class="coupon-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-rose-600">Tap to claim</span></div>
+        </button>
+        <button type="button" onclick="toggleCoupon(this)" class="coupon-card text-left p-5 rounded-2xl border-2 border-dashed border-pink-200 bg-white/80 hover:border-pink-400 focus:outline-none">
+          <div class="flex items-center gap-3"><span class="text-2xl">🍦</span><div><h3 class="font-semibold text-rose-950 text-sm sm:text-base">Long Walk &amp; Ice Cream</h3><p class="text-xs text-rose-800/70 mt-0.5">Holding hands, good talks, extra scoops.</p></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider font-semibold text-rose-400">Valid: Anytime</span><span class="coupon-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-rose-600">Tap to claim</span></div>
+        </button>
+        <button type="button" onclick="toggleCoupon(this)" class="coupon-card text-left p-5 rounded-2xl border-2 border-dashed border-pink-200 bg-white/80 hover:border-pink-400 focus:outline-none">
+          <div class="flex items-center gap-3"><span class="text-2xl">🎬</span><div><h3 class="font-semibold text-rose-950 text-sm sm:text-base">Movie Night (Your Pick)</h3><p class="text-xs text-rose-800/70 mt-0.5">Cozy blankets &amp; zero complaints on the pick.</p></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider font-semibold text-rose-400">Valid: Anytime</span><span class="coupon-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-rose-600">Tap to claim</span></div>
+        </button>
+        <button type="button" onclick="toggleCoupon(this)" class="coupon-card text-left p-5 rounded-2xl border-2 border-dashed border-pink-200 bg-white/80 hover:border-pink-400 focus:outline-none">
+          <div class="flex items-center gap-3"><span class="text-2xl">🫂</span><div><h3 class="font-semibold text-rose-950 text-sm sm:text-base">Full Attention &amp; Hugs</h3><p class="text-xs text-rose-800/70 mt-0.5">Phone away, just listening &amp; tight hugs.</p></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider font-semibold text-rose-400">Valid: Unlimited</span><span class="coupon-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-rose-600">Tap to claim</span></div>
+        </button>
+      </div>
+      <p id="couponCounter" class="text-center text-xs sm:text-sm text-rose-500 font-medium h-5"></p>
+    </section>
+
+    <section class="glass-card rounded-3xl p-7 sm:p-11 text-center space-y-6 relative overflow-hidden">
+      <div id="promptContent" class="space-y-6">
+        <div class="text-4xl sm:text-5xl">💖</div>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-rose-950">Can you forgive me?</h2>
+        <p id="pleaMessage" class="text-sm sm:text-base text-rose-800/80 min-h-[1.5rem]">Take your time, I just really hope I can see you smile again.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 min-h-[84px]">
+          <button id="yesBtn" type="button" onclick="forgiveMe()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white font-semibold text-base shadow-lg shadow-rose-300/50 hover:shadow-rose-400/60 hover:scale-105 active:scale-95 transition-all">Yes, I forgive you ❤️</button>
+          <button id="noBtn" type="button" onclick="handleStillMad()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-pink-200 text-rose-700 font-medium text-sm sm:text-base hover:bg-pink-50 active:scale-95 shadow-sm">Still a little mad 🥺</button>
+        </div>
+      </div>
+      <div id="forgivenState" class="hidden space-y-5 py-4">
+        <div class="text-5xl sm:text-6xl animate-soft-pulse">🥰</div>
+        <h2 class="font-script text-4xl sm:text-5xl font-bold text-rose-500">Thank you, my love!</h2>
+        <p class="text-base sm:text-lg text-rose-900/85 leading-relaxed max-w-md mx-auto">You have no idea how much that means to me. I promise I'll spend every day making sure you know how loved, appreciated, and special you are.</p>
+        <div class="pt-2"><span class="inline-block px-5 py-2.5 rounded-full bg-pink-100 text-rose-700 text-sm font-semibold">Send me a screenshot &amp; claim your hugs! 🤗</span></div>
+      </div>
+    </section>
+    <footer class="text-center pb-8 text-xs sm:text-sm text-rose-400/90">Made with all my love &amp; a very sorry heart.</footer>
+  </main>
+
+  <script>
+    (function initFloatingBackground() {
+      const bg = document.getElementById('floatingBg');
+      const symbols = ['♡','♥','✦','✧','·','💕'];
+      const colors = ['#fda4b8','#fecdd6','#c7b5f7','#fb7192','#f9a8d4'];
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-item';
+        el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.left = Math.random()*100+'vw';
+        el.style.fontSize = (12+Math.random()*18)+'px';
+        el.style.color = colors[Math.floor(Math.random()*colors.length)];
+        el.style.animationDuration = (11+Math.random()*14)+'s';
+        el.style.animationDelay = (-Math.random()*20)+'s';
+        bg.appendChild(el);
+      }
+    })();
+
+    function toggleCoupon(button) {
+      button.classList.toggle('claimed');
+      const badge = button.querySelector('.coupon-badge');
+      if (button.classList.contains('claimed')) {
+        badge.textContent = 'Claimed ✓';
+        badge.className = 'coupon-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500 text-white shadow-sm';
+      } else {
+        badge.textContent = 'Tap to claim';
+        badge.className = 'coupon-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-rose-600';
+      }
+      const total = document.querySelectorAll('.coupon-card.claimed').length;
+      const counter = document.getElementById('couponCounter');
+      counter.textContent = total === 0 ? '' : total === 4 ? 'All 4 claimed! Best deal I ever made. 💕' : `${total} coupon${total>1?'s':''} claimed — just say when!`;
+    }
+
+    const pleaMessages = ["Please? 🥺","I'll bring your favorite food! 🍕","Pretty please with a cherry on top? 🍒","I'll give you the biggest, warmest hug ever! 🫂","I'm really, really, really sorry... ❤️","Okay, what about food AND ice cream? 🍦"];
+    const noLabels = ["Still a little mad 🥺","Maybe later...","Hmm, try harder","Still pouting","Almost forgiving..."];
+    let pleaIndex = 0;
+    function handleStillMad() {
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const plea = document.getElementById('pleaMessage');
+      plea.textContent = pleaMessages[pleaIndex % pleaMessages.length];
+      plea.classList.add('text-rose-600','font-medium');
+      noBtn.textContent = noLabels[(pleaIndex+1)%noLabels.length];
+      noBtn.style.transform = `translate(${(Math.random()-.5)*60}px, ${(Math.random()-.5)*24}px)`;
+      yesBtn.style.transform = `scale(${Math.min(1+(pleaIndex+1)*.04,1.22)})`;
+      pleaIndex++;
+    }
+
+    function forgiveMe() {
+      document.getElementById('promptContent').classList.add('hidden');
+      document.getElementById('forgivenState').classList.remove('hidden');
+      launchConfetti();
+    }
+
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationFrameId = null;
+    function resizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function launchConfetti() {
+      const colors = ['#f43f6b','#fb7192','#fda4b8','#c7b5f7','#fcd34d','#ffffff'];
+      const shapes = ['heart','circle','rect'];
+      for (let i=0;i<110;i++) particles.push({x:canvas.width/2+(Math.random()-.5)*140,y:canvas.height*.65,vx:(Math.random()-.5)*14,vy:-10-Math.random()*12,gravity:.28+Math.random()*.12,size:7+Math.random()*10,color:colors[Math.floor(Math.random()*colors.length)],shape:shapes[Math.floor(Math.random()*shapes.length)],rotation:Math.random()*Math.PI*2,rotSpeed:(Math.random()-.5)*.15,opacity:1});
+      if (!animationFrameId) animateConfetti();
+    }
+    function drawHeart(x,y,size) {
+      ctx.beginPath();
+      const h=size*.3;
+      ctx.moveTo(x,y+h);
+      ctx.bezierCurveTo(x,y,x-size/2,y,x-size/2,y+h);
+      ctx.bezierCurveTo(x-size/2,y+(size+h)/2,x,y+(size+h)/1.4,x,y+size);
+      ctx.bezierCurveTo(x,y+(size+h)/1.4,x+size/2,y+(size+h)/2,x+size/2,y+h);
+      ctx.bezierCurveTo(x+size/2,y,x,y,x,y+h);
+      ctx.closePath(); ctx.fill();
+    }
+    function animateConfetti() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for (let i=particles.length-1;i>=0;i--) {
+        const p=particles[i]; p.vy+=p.gravity; p.x+=p.vx; p.y+=p.vy; p.rotation+=p.rotSpeed; p.opacity-=.006;
+        if(p.opacity<=0||p.y>canvas.height+40){particles.splice(i,1);continue;}
+        ctx.save(); ctx.globalAlpha=Math.max(0,p.opacity); ctx.translate(p.x,p.y); ctx.rotate(p.rotation); ctx.fillStyle=p.color;
+        if(p.shape==='heart') drawHeart(0,-p.size/2,p.size);
+        else if(p.shape==='circle'){ctx.beginPath();ctx.arc(0,0,p.size/2.2,0,Math.PI*2);ctx.fill();}
+        else ctx.fillRect(-p.size/2,-p.size/3,p.size,p.size*.65);
+        ctx.restore();
+      }
+      if(particles.length>0) animationFrameId=requestAnimationFrame(animateConfetti); else animationFrameId=null;
+    }
+  </script>
+</body>
+</html>
